@@ -13,9 +13,11 @@
   <button id="next">Next patient</button>
   <form id="add"><input id="name" placeholder="Patient name" maxlength="40" required><button>Add patient</button></form>
   <p id="link"></p>
+  <div id="qr" style="display:flex;justify-content:center;background:#fff;padding:16px" hidden></div>
   <ol id="list" style="list-style:none;padding:0"></ol>
   <button id="reset" class="quiet">Clear today's queue</button>
   <button id="out" class="quiet">Log out</button>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module" src="reception.js"></script>
 </body></html>
