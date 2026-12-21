@@ -32,3 +32,18 @@ a{color:#a5f3fc;font-weight:600}
 .big{width:180px;height:180px;margin:14px auto;display:grid;place-items:center;border-radius:50%;font-size:76px;font-weight:800;
   background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);box-shadow:0 0 50px rgba(103,232,249,.45),inset 0 0 30px rgba(255,255,255,.15)}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none}}
+
+body.wide{max-width:760px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1 1 180px;margin:0}
+.row>button{flex:0 0 auto;width:auto}
+select{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:#2a2f5c;color:#fff}
+summary{cursor:pointer;margin:10px 0;font-weight:600}
+.doc{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;padding:14px;border-radius:18px;background:rgba(255,255,255,.14)}
+.doc small{display:block;opacity:.85}
+.badge{padding:6px 14px;border-radius:99px;font-weight:600;background:#fde68a;color:#422006}
+.badge[data-s="Available"]{background:#86efac;color:#052e16}
+.badge[data-s="Not available"]{background:#fca5a5;color:#450a0a}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+li span{flex:1 1 160px;font-weight:600}
+li button{width:auto;margin:0;padding:8px 16px}
