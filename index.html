@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinic reception</title><link rel="stylesheet" href="style.css?v=2"></head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinic reception</title><link rel="stylesheet" href="style.css?v=3"></head>
+<body class="wide">
 <h1>Reception</h1>
 <p id="msg" role="status"></p>
 <form id="login">
@@ -9,9 +9,22 @@
   <button>Log in</button>
 </form>
 <div id="desk" hidden>
+  <section class="doc" id="doccard" hidden>
+  <div><strong id="dname"></strong><small id="dinfo"></small></div>
+  <span class="badge" id="dstatus"></span>
+</section>
+  <details><summary>Doctor details and status</summary>
+    <form id="doctor" class="row">
+      <input id="docName" placeholder="Doctor name" aria-label="Doctor name" maxlength="50" required>
+      <input id="docSpec" placeholder="Speciality" aria-label="Speciality" maxlength="50">
+      <input id="docHours" placeholder="Timings, e.g. 10am to 2pm" aria-label="Timings" maxlength="50">
+      <select id="docStatus" aria-label="Status"><option>Available</option><option>With a patient</option><option>On break</option><option>Not available</option></select>
+      <button>Save</button>
+    </form>
+  </details>
   <p id="now"></p>
   <button id="next">Next patient</button>
-  <form id="add"><input id="name" placeholder="Patient name" maxlength="40" required><button>Add patient</button></form>
+  <form id="add" class="row"><input id="name" placeholder="Patient name" maxlength="40" required><button>Add patient</button></form>
   <p id="link"></p>
   <div id="qr" style="display:flex;justify-content:center;background:#fff;padding:16px" hidden></div>
   <ol id="list" style="list-style:none;padding:0"></ol>
@@ -19,5 +32,5 @@
   <button id="out" class="quiet">Log out</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script type="module" src="reception.js"></script>
+<script type="module" src="reception.js?v=3"></script>
 </body></html>
