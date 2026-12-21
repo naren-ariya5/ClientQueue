@@ -9,6 +9,13 @@ const auth = getAuth(app);
 let pub = {}, names = {}, stop = [];
 const fail = e => $("msg").textContent = "Could not save or load: " + e.message;
 
+function showQR(t) {
+  $("link").textContent = `Token ${t}: ask the patient to scan this code.`;
+  $("qr").hidden = false;
+  $("qr").replaceChildren();
+  new QRCode($("qr"), { text: new URL("patient.html?t=" + t, location.href).href, width: 220, height: 220 });
+}
+
 function render() {
   const label = t => `Token ${t}: ${names.names?.["t" + t] || ""}`;
   $("now").textContent = pub.current ? "With doctor: " + label(pub.current) : "No one is with the doctor.";
@@ -16,7 +23,9 @@ function render() {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = "patient.html?t=" + t; a.target = "_blank"; a.textContent = " (patient link)";
-    li.append(label(t), a);
+    const b = document.createElement("button");
+    b.textContent = "Show QR"; b.className = "quiet"; b.onclick = () => showQR(t);
+    li.append(label(t), a, b);
     return li;
   }));
 }
@@ -25,7 +34,7 @@ onAuthStateChanged(auth, user => {
   $("login").hidden = !!user;
   $("desk").hidden = !user;
   stop.forEach(f => f()); stop = [];
-  if (!user) return;
+  if (!user) { $("qr").hidden = true; $("link").textContent = ""; return; }
   stop = [
     onSnapshot(publicDoc, s => { pub = s.data() || {}; render(); }, fail),
     onSnapshot(privateDoc, s => { names = s.data() || {}; render(); }, fail)
@@ -53,7 +62,7 @@ $("add").onsubmit = async e => {
       return n;
     });
     $("name").value = "";
-    $("link").textContent = `Added token ${t}. Use its patient link below.`;
+    showQR(t);
   } catch (err) { fail(err); }
 };
 
@@ -69,6 +78,8 @@ $("next").onclick = async () => {
 };
 
 $("reset").onclick = () => {
-  if (confirm("Clear all patients and start again from token 1?"))
+  if (confirm("Clear all patients and start again from token 1?")) {
+    $("qr").hidden = true; $("link").textContent = "";
     writeBatch(db).delete(publicDoc).delete(privateDoc).commit().catch(fail);
+  }
 };
