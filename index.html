@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinic reception</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Reception</h1>
+<p id="msg" role="status"></p>
+<form id="login">
+  <input id="email" type="email" placeholder="Staff email" required>
+  <input id="pass" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<div id="desk" hidden>
+  <p id="now"></p>
+  <button id="next">Next patient</button>
+  <form id="add"><input id="name" placeholder="Patient name" maxlength="40" required><button>Add patient</button></form>
+  <p id="link"></p>
+  <ol id="list" style="list-style:none;padding:0"></ol>
+  <button id="reset" class="quiet">Clear today's queue</button>
+  <button id="out" class="quiet">Log out</button>
+</div>
+<script type="module" src="reception.js"></script>
+</body></html>
