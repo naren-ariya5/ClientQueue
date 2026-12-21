@@ -1,8 +1,9 @@
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-import { onSnapshot, runTransaction, writeBatch }
+import { onSnapshot, runTransaction, setDoc }
   from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { app, db, publicDoc, privateDoc } from "./db.js";
+import { showDoctor } from "./doctor.js";
 
 const $ = id => document.getElementById(id);
 const auth = getAuth(app);
@@ -16,7 +17,15 @@ function showQR(t) {
   new QRCode($("qr"), { text: new URL("patient.html?t=" + t, location.href).href, width: 220, height: 220 });
 }
 
+let dirty = false;   // do not overwrite details while they are being typed
+
 function render() {
+  const d = pub.doctor;
+  showDoctor(d);
+  if (d && !dirty) {
+    $("docName").value = d.name; $("docSpec").value = d.spec;
+    $("docHours").value = d.hours; $("docStatus").value = d.status;
+  }
   const label = t => `Token ${t}: ${names.names?.["t" + t] || ""}`;
   $("now").textContent = pub.current ? "With doctor: " + label(pub.current) : "No one is with the doctor.";
   $("list").replaceChildren(...(pub.waiting || []).map(t => {
@@ -25,7 +34,9 @@ function render() {
     a.href = "patient.html?t=" + t; a.target = "_blank"; a.textContent = " (patient link)";
     const b = document.createElement("button");
     b.textContent = "Show QR"; b.className = "quiet"; b.onclick = () => showQR(t);
-    li.append(label(t), a, b);
+    const who = document.createElement("span");
+    who.textContent = label(t);
+    li.append(who, a, b);
     return li;
   }));
 }
@@ -58,7 +69,7 @@ $("add").onsubmit = async e => {
       const open = (await tx.get(publicDoc)).data() || {};
       const n = (priv.last || 0) + 1;
       tx.set(privateDoc, { last: n, names: { ...priv.names, ["t" + n]: name } });
-      tx.set(publicDoc, { current: open.current || null, waiting: [...(open.waiting || []), n] });
+      tx.set(publicDoc, { current: open.current || null, waiting: [...(open.waiting || []), n] }, { merge: true });
       return n;
     });
     $("name").value = "";
@@ -71,7 +82,7 @@ $("next").onclick = async () => {
   try {
     await runTransaction(db, async tx => {
       const [t = null, ...rest] = (await tx.get(publicDoc)).data()?.waiting || [];
-      tx.set(publicDoc, { current: t, waiting: rest });
+      tx.set(publicDoc, { current: t, waiting: rest }, { merge: true });
     });
   } catch (err) { fail(err); }
   setTimeout(() => $("next").disabled = false, 1500);
@@ -80,6 +91,20 @@ $("next").onclick = async () => {
 $("reset").onclick = () => {
   if (confirm("Clear all patients and start again from token 1?")) {
     $("qr").hidden = true; $("link").textContent = "";
-    writeBatch(db).delete(publicDoc).delete(privateDoc).commit().catch(fail);
+    runTransaction(db, async tx => {
+      tx.set(publicDoc, { current: null, waiting: [] }, { merge: true });
+      tx.delete(privateDoc);
+    }).catch(fail);
   }
+};
+
+$("doctor").oninput = () => dirty = true;
+$("doctor").onsubmit = async e => {
+  e.preventDefault();
+  const doctor = { name: $("docName").value.trim(), spec: $("docSpec").value.trim(),
+    hours: $("docHours").value.trim(), status: $("docStatus").value };
+  try {
+    await setDoc(publicDoc, { doctor }, { merge: true });
+    dirty = false; $("msg").textContent = "Doctor status saved.";
+  } catch (err) { fail(err); }
 };
