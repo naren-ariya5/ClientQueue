@@ -1,5 +1,34 @@
-body{font:16px/1.5 system-ui,sans-serif;max-width:460px;margin:auto;padding:16px;background:#eef3f7;color:#122330}
-input,button{font:inherit;padding:10px;border:1px solid #c5d3dc;border-radius:6px;width:100%;box-sizing:border-box;margin:4px 0}
-button{background:#0b6b73;color:#fff;cursor:pointer}button:disabled{opacity:.5}button.quiet{background:#fff;color:#122330}
-.big{font-size:72px;font-weight:700;text-align:center;color:#0b6b73}.c{text-align:center}
-li{padding:6px 0;border-bottom:1px solid #c5d3dc;overflow-wrap:anywhere}a{color:#0b6b73}
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap");
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{min-height:100%;background:
+  radial-gradient(circle at 12% 15%,#22d3ee 0,transparent 38%),
+  radial-gradient(circle at 90% 25%,#a855f7 0,transparent 42%),
+  radial-gradient(circle at 45% 95%,#ec4899 0,transparent 40%),
+  #0f1535;background-attachment:fixed}
+body{font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;max-width:460px;margin:24px auto;padding:24px;
+  background:rgba(15,21,53,.45);border:1px solid rgba(255,255,255,.25);border-radius:28px;
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+@media(max-width:500px){body{margin:12px}}
+h1{margin:0 0 12px;font-size:30px;font-weight:800;text-align:center;letter-spacing:-.5px}
+input,button{font:inherit;width:100%;margin:6px 0;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.28)}
+input{background:rgba(255,255,255,.12);color:#fff}
+input::placeholder{color:rgba(255,255,255,.75)}
+input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
+button{cursor:pointer;font-weight:600;color:#0f1535;border:0;background:linear-gradient(135deg,#67e8f9,#c4b5fd);
+  box-shadow:0 8px 22px rgba(103,232,249,.25);transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:active{transform:none}
+button:disabled{opacity:.5;transform:none;cursor:default}
+button.quiet{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none}
+:focus-visible{outline:3px solid #fde68a;outline-offset:2px}
+#now,#link{text-align:center}
+#now{font-weight:600;padding:14px;border-radius:16px;background:rgba(255,255,255,.14)}
+#qr{border-radius:20px;margin:10px 0}
+li{margin:10px 0;padding:14px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);overflow-wrap:anywhere}
+a{color:#a5f3fc;font-weight:600}
+.c{text-align:center}
+.big{width:180px;height:180px;margin:14px auto;display:grid;place-items:center;border-radius:50%;font-size:76px;font-weight:800;
+  background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);box-shadow:0 0 50px rgba(103,232,249,.45),inset 0 0 30px rgba(255,255,255,.15)}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none}}
